@@ -1,0 +1,19 @@
+{
+  "name": "noor-quran-app",
+  "version": "1.0.0",
+  "description": "Noor al-Quran: a free Quran app (Urdu and English translation, tafsir, hadith, Namaz guide). Static site plus a small Node server.",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node scripts/check.js",
+    "seo": "node scripts/set-domain.js",
+    "indexnow": "node scripts/indexnow.js"
+  },
+  "dependencies": {}
+}

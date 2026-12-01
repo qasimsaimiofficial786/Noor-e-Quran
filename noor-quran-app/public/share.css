@@ -1,0 +1,20 @@
+.shw{--sp:var(--p,1A4179);--sink:var(--ink,#1F1B14);--scard:var(--card,F5EBCC);--sline:var(--line,D3C397);--smuted:var(--muted,#6B6250);--sgold:var(--gold,A27D22);max-width:560px;margin:0 auto;color:var(--sink)}
+body.shpage{--scard:F5EBCC}
+@media (prefers-color-scheme:dark){body.shpage .shw{--scard:#0E211A;--sline:#1F3A30;--sink:#F3EBD3;--smuted:#ABA38C}}
+.shhero{display:flex;align-items:center;gap:14px;background:var(--sp);color:#fff;padding:18px;border-radius:12px;border:2px solid var(--sgold)}
+.shlogo{width:64px;height:64px;border-radius:14px;flex:none}.shname{margin:0;font-size:1.4rem;line-height:1.2;color:#fff}.shtag{margin:.2em 0 0;color:#E6CC85}
+.shqr{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:14px 0;background:var(--scard);border:1px solid var(--sline);border-radius:12px;padding:16px}
+.shqrbox{background:#fff;padding:10px;border-radius:10px;border:1px solid var(--sline);line-height:0}.shqrbox svg{width:164px;height:164px;display:block}
+.shqr h3{margin:0 0 4px;font-size:1.05rem}.shqr p{margin:0;color:var(--smuted);max-width:30ch}
+.shlink label,.shmsgw label{display:block;font-weight:600;margin:12px 0 6px}.shrow{display:flex;gap:8px}
+.shrow input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--sline);border-radius:8px;background:var(--scard);color:var(--sink);font:inherit}
+.shbtn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--sp);background:var(--sp);color:#fff;font:600 1rem inherit;cursor:pointer}
+.shbtn.shprim{width:100%;margin:12px 0 4px;font-size:1.05rem}.shbtn[hidden]{display:none}
+.shstat{min-height:1.4em;margin:.4em 0 0;color:var(--smuted)}
+.shw h3.shh{margin:18px 0 10px;font-size:1.05rem}
+.shg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
+.shl{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--sink);font-size:.86rem;text-align:center;min-height:44px}
+.shl i{width:54px;height:54px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 1.15rem system-ui,sans-serif;font-style:normal}
+.shmsgw textarea{width:100%;min-height:84px;padding:10px 12px;border:1px solid var(--sline);border-radius:8px;background:var(--scard);color:var(--sink);font:inherit;resize:vertical}
+.shfoot{margin-top:16px;color:var(--smuted);font-size:.9rem}
+@media (min-width:560px){.shg{grid-template-columns:repeat(6,1fr)}}

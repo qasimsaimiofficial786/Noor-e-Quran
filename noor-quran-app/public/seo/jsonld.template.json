@@ -1,0 +1,85 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "__SITE__/#website",
+   "url": "__SITE__/",
+   "name": "Noor al-Quran",
+   "inLanguage": [
+    "en",
+    "ur"
+   ],
+   "publisher": {
+    "@id": "__SITE__/#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "__SITE__/#org",
+   "name": "Noor al-Quran",
+   "url": "__SITE__/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "__SITE__/icon-512.png"
+   },
+   "email": "qasimsaimiofficial@gmail.com"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "__SITE__/#webpage",
+   "url": "__SITE__/",
+   "name": "Noor al-Quran | Quran with Urdu Translation, Tafsir & Hadith",
+   "isPartOf": {
+    "@id": "__SITE__/#website"
+   },
+   "about": {
+    "@id": "__SITE__/#app"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "__SITE__/og-image.png"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": [
+    "SoftwareApplication",
+    "WebApplication"
+   ],
+   "@id": "__SITE__/#app",
+   "name": "Noor al-Quran",
+   "url": "__SITE__/app.html",
+   "description": "Free Quran app with Urdu and English translation, tafsir, recitation audio, six hadith books, a step-by-step Namaz guide and prayer times. Works offline.",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Any (web browser). Installable on Android, iOS, Windows, macOS and Linux.",
+   "browserRequirements": "Requires JavaScript and a modern web browser",
+   "inLanguage": [
+    "ar",
+    "en",
+    "ur"
+   ],
+   "isAccessibleForFree": true,
+   "image": "__SITE__/icon-512.png",
+   "featureList": [
+    "Quran with Arabic text, English translation and two Urdu translations",
+    "Tafsir and recitation audio",
+    "Hifz memorization and revision tools",
+    "Six hadith books in Arabic, English and Urdu with offline download",
+    "Step-by-step Namaz guide with Kalimas, Iman, Durood and duas",
+    "3,163 questions and answers about the Quran with ayah references",
+    "Prayer times and Qibla direction",
+    "Works offline and can be installed on a phone"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   },
+   "publisher": {
+    "@id": "__SITE__/#org"
+   }
+  }
+ ]
+}
