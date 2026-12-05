@@ -828,6 +828,11 @@ h1,h2,h3,h4,.sgh{text-wrap:balance}p{text-wrap:pretty}
 .htt-foot{display:flex;justify-content:space-between;color:var(--muted);margin-top:8px}.htt-btns{justify-content:center;margin-top:8px}
 @media (prefers-reduced-motion:reduce){.htt-ring .rf{transition:none}}
 </style>
+<style>
+body.reading nav{display:none!important}body.reading #v-read{padding-bottom:12px}
+.w.ayah-picked{color:#c62828!important;text-shadow:0 0 1px currentColor}
+#pgzoom{display:flex;align-items:center;gap:6px}#pgzoom button,.pgrotate{min-width:38px;height:36px;border:1px solid var(--line);background:var(--card);border-radius:9px;color:var(--brand);font-weight:800}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -1149,7 +1154,9 @@ h1,h2,h3,h4,.sgh{text-wrap:balance}p{text-wrap:pretty}
   <div id="ropts" class="ropts" hidden><div class="ro-in">
     <div class="ro-h"><b>Reading options</b><button id="roX" aria-label="Close">✕</button></div>
     <div class="srow"><span>Layout</span><div class="chips" id="roLay"></div></div>
-    <div class="srow"><span>Orientation</span><div class="chips" id="roOri"></div></div>
+    <div class="srow"><span>Orientation</span><div class="chips" id="roOri"></div><button class="chip" id="pgRotate">↻ Rotate</button></div>
+    <div class="srow"><span>Lines per page</span><select id="roLpp" class="mini" aria-label="Lines per page"></select></div>
+    <div class="srow"><span>Zoom</span><span id="pgzoom"><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><span id="pgzoomval">100%</span><button type="button" data-zoom="1" aria-label="Zoom in">+</button></span></div>
     <div class="srow"><span>Mark words</span><div class="chips"><button class="chip" id="mkb" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg> Mark</button></div></div>
     <div class="srow"><span>Hifz view</span><div class="chips"><button class="chip" data-hm="show" aria-pressed="true">Show</button><button class="chip" data-hm="first" aria-pressed="false">First word</button><button class="chip" data-hm="hide" aria-pressed="false">Hide</button></div></div>
     <div class="srow"><span>Go to Para</span><select id="goPara" class="mini"></select></div>
@@ -1328,7 +1335,7 @@ function renderReader(){
 /* ---------- NAV + EVENTS ---------- */
 function go(v,fromReader){
   try{$("#jzdlg").hidden=true}catch(e){}
-  $$(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));document.body.classList.toggle("pgmode",v==="read"&&cfg.mode==="pages");if(v!=="read"){try{$("#ropts").hidden=true;$("#sheet").hidden=true}catch(e){}}
+  $$(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));document.body.classList.toggle("reading",v==="read");document.body.classList.toggle("pgmode",v==="read"&&cfg.mode==="pages");if(v!=="read"){try{$("#ropts").hidden=true;$("#sheet").hidden=true}catch(e){}}
   const tab=({read:"surahs",juz:"surahs",saved:"surahs",search:"explore",hadith:"explore",challenges:"explore",info:"explore",tasbih:"explore",reciter:"tools",settings:"tools"})[v]||v;$$(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.go===v));try{wakeSync(cfg.wake&&v==="read")}catch(e){}
   $$("nav button").forEach(b=>b.dataset.go===tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   if(v==="hadith")renderHadith();if(v==="juz")renderJuz();if(v==="home"){renderHome();renderGreet();renderHomeStats()}if(v==="challenges")renderChallenges();if(v==="reciter")renderReciter();if(v==="tasbih")renderTasbih();if(v==="saved")renderSaved();if(v==="settings")renderSettings();if(v==="prayer"){renderPrayer();renderQibla();renderEvents()}
@@ -3546,7 +3553,7 @@ document.addEventListener("click",e=>{
 });
 
 /* ---------- PAGINATED MUSHAF v2: ruled Indo-Pak style pages ---------- */
-const PG={key:"",pages:[],pi:0,spread:false,fs:18,rh:30,W:0,H:0,gut:12,hh:26,fh:22,tk:0,items:null,start:null,ar:null,gl:false,gi:null,si:{},wm:new Map(),wfs:0,sel:null,mark:false,rt:null,cn:0,marks:store.get("marks",{})};
+const PG={key:"",pages:[],pi:0,spread:false,fs:18,rh:30,W:0,H:0,gut:12,hh:26,fh:22,tk:0,items:null,start:null,ar:null,gl:false,gi:null,si:{},wm:new Map(),wfs:0,sel:null,mark:false,rt:null,cn:0,zoom:1,marks:store.get("marks",{})};
 let _cv=null;const FONTF='"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic","Noto Sans Arabic","Traditional Arabic","Geeza Pro",serif',ASP=.575;
 function mw(t,fs){if(PG.wfs!==fs){PG.wm=new Map();PG.wfs=fs}let v=PG.wm.get(t);if(v===undefined){_cv=_cv||document.createElement("canvas").getContext("2d");_cv.font=fs+"px "+FONTF;v=_cv.measureText(t).width;PG.wm.set(t,v)}return v}
 function lppOpts(){return[6,7,8,9,10,11,12,13,14,15,16].map(n=>`<option value="${n}">${n} lines${({13:" (Indo-Pak)",15:" (Madinah)",16:" (default, Taj)"})[n]||""}</option>`).join("")}
@@ -3918,6 +3925,7 @@ function drawPg(){
   const n=PG.pages.length;if(!n)return;
   if(PG.spread)PG.pi-=PG.pi%2;PG.pi=Math.max(0,Math.min(n-1,PG.pi));
   $("#pgwrap").innerHTML=pgPage(PG.pi)+(PG.spread&&PG.pi+1<n?pgPage(PG.pi+1):"");
+  $("#pgwrap").style.zoom=String(PG.zoom);$("#pgzoomval").textContent=Math.round(PG.zoom*100)+"%";
   const sa=pgSurahOf(PG.pages[PG.pi]),ji=juzOf(sa.n,sa.a),fw=pgFirstWord(PG.pages[PG.pi]);
   $("#pgtitle").textContent=SUR[sa.n-1].ar;$("#pgsub").textContent="Page "+(PG.pi+1)+", Juz # "+ji+(PG.gl?"":" · this surah");
   $("#mkb").setAttribute("aria-pressed",PG.mark);
@@ -4037,6 +4045,7 @@ function renderRoptsChips(){
   const lay=cfg.mode==="pages"?"pages":cfg.flow?"flow":"verses";
   $("#roLay").innerHTML=[["pages","Pages"],["verses","Verses"],["flow","Flow"]].map(([v,l])=>`<button class="chip" data-lay="${v}" aria-pressed="${lay===v}">${l}</button>`).join("");
   $("#roOri").innerHTML=[["auto","Auto"],["portrait","Portrait"],["landscape","Landscape"]].map(([v,l])=>`<button class="chip" data-ori="${v}" aria-pressed="${(cfg.orient||"auto")===v}">${l}</button>`).join("");
+  $("#roLpp").innerHTML=lppOpts();$("#roLpp").value=String(cfg.lpp||16);
 }
 $("#pgJump").innerHTML=SUR.map(x=>`<option value="${x.n}">${x.n}. ${x.en}</option>`).join("");
 $("#goPara").innerHTML=JUZ.map((j,i)=>`<option value="${i}">${i+1}. ${strip(j[2])}</option>`).join("");
@@ -4047,6 +4056,7 @@ $("#goPara").onchange=e=>pgJumpTo(JUZ[+e.target.value][0],JUZ[+e.target.value][1
 $("#goManzil").onchange=e=>pgJumpTo(MANZIL[+e.target.value],1);
 $("#goSajda").onchange=e=>pgJumpTo(SAJ[+e.target.value][0],SAJ[+e.target.value][1]);
 $("#sLpp").onchange=e=>{cfg.lpp=+e.target.value;saveCfg();pgRelayout()};
+$("#roLpp").onchange=e=>{cfg.lpp=+e.target.value;saveCfg();$("#sLpp").value=String(cfg.lpp);pgRelayout()};
 $("#sOri").onchange=e=>{cfg.orient=e.target.value;saveCfg();pgRelayout()};
 document.addEventListener("click",e=>{
   const T=e.target,id=T.id;
@@ -4057,6 +4067,11 @@ document.addEventListener("click",e=>{
   if(id==="pgR"){pgStep(cfg.rtl?-1:1);return}
   if(id==="pgback"){go(prevTab);return}
   if(id==="pgopt"){renderRoptsChips();$("#ropts").hidden=false;return}
+  if(id==="pgRotate"){
+    cfg.orient=(effOrient()==="portrait"?"landscape":"portrait");saveCfg();renderRoptsChips();pgRelayout();
+    try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock(cfg.orient).catch(()=>{})}catch(e){}
+    return}
+  const zoom=T.closest("[data-zoom]");if(zoom){PG.zoom=Math.max(.75,Math.min(1.6,PG.zoom+(+zoom.dataset.zoom)*.1));drawPg();return}
   if(id==="roX"||id==="ropts"){$("#ropts").hidden=true;return}
   if(id==="mkb"){PG.mark=!PG.mark;$("#mkb").setAttribute("aria-pressed",PG.mark);return}
   if(id==="clrMarks"){PG.marks={};store.set("marks",PG.marks);if(cfg.mode==="pages")drawPg();return}
@@ -4077,14 +4092,23 @@ document.addEventListener("click",e=>{
   if(id==="shVerse"){const[n,a]=PG.sel;closeSheet();cfg.mode="verses";saveCfg();applyCfg();document.body.classList.remove("pgmode");openSurah(n,a);return}
   const w=T.closest(".w");
   if(w&&$("#pgwrap").contains(w)){
-    const n=+w.dataset.n,a=+w.dataset.a,key=n+":"+a+":"+w.dataset.j;
+    const n=+w.dataset.n,a=+w.dataset.a,key=n+":"+a+":"+w.dataset.j,tapKey=n+":"+a;
     if(PG.mark){if(PG.marks[key])delete PG.marks[key];else PG.marks[key]=1;store.set("marks",PG.marks);drawPg();return}
     if(hf.mode!=="show"&&w.classList.contains("hid")){hf.rev.add(n+":"+a);drawPg();return}
-    openSheet(n,a)}
+    $$(".w.ayah-picked").forEach(x=>x.classList.remove("ayah-picked"));
+    $$(`.w[data-n="${n}"][data-a="${a}"]`).forEach(x=>x.classList.add("ayah-picked"));
+    const now=Date.now(),last=PG.lastTap;
+    if(last&&last.key===tapKey&&now-last.at<420){clearTimeout(PG.tapTimer);PG.lastTap=null;openSheet(n,a)}
+    else{PG.lastTap={key:tapKey,at:now};PG.tapTimer=setTimeout(()=>{PG.lastTap=null},450)}
+  }
 });
 let _sx=null,_sy=0;
 $("#pgwrap").addEventListener("pointerdown",e=>{_sx=e.clientX;_sy=e.clientY});
 $("#pgwrap").addEventListener("pointerup",e=>{if(_sx===null)return;const dx=e.clientX-_sx,dy=Math.abs(e.clientY-_sy);_sx=null;if(Math.abs(dx)>55&&dy<60)pgStep((dx>0)===!!cfg.rtl?1:-1)});
+let pinchDist=0;
+$("#pgwrap").addEventListener("touchstart",e=>{if(e.touches.length===2){pinchDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}},{passive:true});
+$("#pgwrap").addEventListener("touchmove",e=>{if(e.touches.length!==2||!pinchDist)return;e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(Math.abs(d-pinchDist)>22){PG.zoom=Math.max(.75,Math.min(1.6,PG.zoom+(d>pinchDist?.05:-.05)));pinchDist=d;$("#pgwrap").style.zoom=String(PG.zoom);$("#pgzoomval").textContent=Math.round(PG.zoom*100)+"%"}},{passive:false});
+$("#pgwrap").addEventListener("touchend",e=>{if(e.touches.length<2)pinchDist=0},{passive:true});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&cfg.mode==="pages"&&PG.pages&&PG.pages.length&&PG.shownAt&&Date.now()-PG.shownAt>2500&&$("#v-read").classList.contains("on")){const fw=pgFirstWord(PG.pages[Math.min(PG.pi,PG.pages.length-1)]);if(fw)commitResume(fw.n,fw.a,fw.j)}});
 addEventListener("keydown",e=>{if(/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))return;if(cfg.mode!=="pages"||!$("#v-read").classList.contains("on"))return;if(e.key==="ArrowLeft")pgStep(cfg.rtl?1:-1);else if(e.key==="ArrowRight")pgStep(cfg.rtl?-1:1);else if(e.key==="PageDown")pgStep(1);else if(e.key==="PageUp")pgStep(-1)});
 let _rz;addEventListener("resize",()=>{clearTimeout(_rz);_rz=setTimeout(pgRelayout,180)});addEventListener("orientationchange",()=>setTimeout(pgRelayout,250));
