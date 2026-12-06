@@ -15,7 +15,7 @@ const TYPES = {
 };
 const COMPRESS = new Set(['.html', '.css', '.js', '.json', '.webmanifest', '.txt', '.xml', '.svg', '.md']);
 const NO_CACHE = new Set(['/index.html', '/app.html', '/sw.js', '/manifest.webmanifest', '/offline.html', '/404.html', '/sitemap.xml', '/robots.txt']);
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' https://cdn.islamic.network blob:; connect-src 'self' https://api.alquran.cloud https://cdn.jsdelivr.net https://cdn.islamic.network; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' https://cdn.islamic.network blob:; connect-src 'self' https://api.alquran.cloud https://cdn.jsdelivr.net https://cdn.islamic.network https://vitals.vercel-insights.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
 const SECURITY = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',

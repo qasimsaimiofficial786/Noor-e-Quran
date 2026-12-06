@@ -15,5 +15,7 @@
     "seo": "node scripts/set-domain.js",
     "indexnow": "node scripts/indexnow.js"
   },
-  "dependencies": {}
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
 }
