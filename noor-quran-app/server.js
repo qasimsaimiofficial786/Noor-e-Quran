@@ -3,6 +3,7 @@
    Start:  npm start     (then open http://localhost:3013)
    Options (environment variables): PORT (default 3013), HOST (default 127.0.0.1; use 0.0.0.0 to share on your network) */
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
+const chatHandler = require('./api/chat');
 const PORT = Number(process.env.PORT) || 3013;
 const HOST = process.env.HOST || '127.0.0.1';
 const ROOT = path.join(__dirname, 'public');
@@ -59,10 +60,11 @@ function notFound(req, res) {
 }
 
 const server = http.createServer((req, res) => {
-  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch (e) { res.writeHead(400); return res.end('Bad request'); }
+  if (pathname === '/api/chat') return chatHandler(req, res);
+  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
   if (pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end('{"status":"ok"}'); }
   if (pathname.endsWith('/')) pathname += 'index.html';
   if (pathname.split('/').some(s => s.startsWith('.') && s !== '.well-known' && s !== '')) return notFound(req, res);

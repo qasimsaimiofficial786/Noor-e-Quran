@@ -1066,8 +1066,9 @@ body.reading nav{display:none!important}body.reading #v-read{padding-bottom:12px
 <main class="view" id="v-chat">
   <header class="vhd"><small class="ar">اسأل نور</small><h1>Ask Noor</h1></header>
   <button class="back" data-go="explore">← Explore</button>
-  <p class="note">Searches the Quranic Gems, duas and guidance included in this app. It is an offline content finder, not an open-ended AI or a substitute for a qualified scholar.</p>
+  <p class="note">Search the Quran, duas, hadith and guidance in this app. Turn on AI to ask follow-up questions about matching app content. Replies are a study aid; verify religious rulings with a qualified scholar.</p>
   <div class="srow"><label for="chatLang">Reply language</label><select id="chatLang" class="mini"><option value="auto">Match my question</option><option value="en">English</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="roman">Roman Urdu / Hinglish</option></select><button class="chip" id="chatClear">Delete all</button></div>
+  <div class="card2"><label><input type="checkbox" id="chatAiConsent"> Use AI (OpenAI) for this chat</label><p class="note" id="chatAiStatus" aria-live="polite">Checking AI availability…</p><p class="note">When enabled, your question, recent chat and matching app passages are sent to OpenAI to generate a reply. Chat history remains on this device; switch AI off to use app search only.</p></div>
   <div id="chatLog" class="chatlog" aria-live="polite"></div>
   <form id="chatForm" class="chatform"><textarea id="chatInput" rows="2" dir="auto" placeholder="Ask about Quran, hadith, dua, namaz, ghusl…" aria-label="Ask Noor"></textarea><button class="cta" type="submit">Ask</button></form>
 </main>
@@ -4819,6 +4820,11 @@ window.noorKp={stageOf,counts};
   if(xgrid&&!document.getElementById("askNoorCard"))xgrid.insertAdjacentHTML("afterbegin",'<button class="xcard lead c2" id="askNoorCard" data-go="chat"><span class="ar">اسأل نور</span><b>Ask Noor</b><small>Find answers in this app and keep your chat</small></button>');
   const log=document.getElementById("chatLog"),form=document.getElementById("chatForm"),input=document.getElementById("chatInput"),lang=document.getElementById("chatLang");
   if(!log||!form)return;
+  const aiConsent=document.getElementById("chatAiConsent"),aiStatus=document.getElementById("chatAiStatus");
+  let aiConfigured=false;
+  aiConsent.checked=store.get("noorChatAiConsent",false)===true;
+  aiConsent.onchange=()=>{store.set("noorChatAiConsent",aiConsent.checked);if(aiStatus)aiStatus.textContent=aiConsent.checked?(aiConfigured?"AI is on. Your question and matched app content may be sent to OpenAI.":"AI is selected, but the server is not configured. App search will still work."):"AI is off. Questions are searched on this device."};
+  fetch("/api/chat",{headers:{Accept:"application/json"}}).then(r=>r.ok?r.json():null).then(d=>{aiConfigured=!!d?.configured;if(aiStatus)aiStatus.textContent=aiConfigured?(aiConsent.checked?"AI is on. Your question and matched app content may be sent to OpenAI.":"AI is ready. Enable it when you want to use OpenAI."):"AI is not configured on this server. App search remains available."}).catch(()=>{if(aiStatus)aiStatus.textContent="AI server is unavailable. App search remains available."});
   let rows=store.get("noorChat",[]);if(!Array.isArray(rows))rows=[];
   lang.value=store.get("noorChatLang","auto");lang.onchange=()=>store.set("noorChatLang",lang.value);
   const esc=t=>String(t??"");
@@ -4827,7 +4833,7 @@ window.noorKp={stageOf,counts};
     if(!rows.length){const p=document.createElement("p");p.className="note";p.textContent="Your chat stays on this device until you delete a message or clear the conversation. Try: ghusl ka tareeqa · dua for anxiety · patience in Quran · 2:255";log.append(p)}
     for(const m of rows){
       const box=document.createElement("article");box.className="chatmsg "+m.role;box.dataset.id=m.id;
-      const meta=document.createElement("div");meta.className="chatmeta";const label=document.createElement("span");label.textContent=m.role==="user"?"You":"Ask Noor";const del=document.createElement("button");del.type="button";del.className="chip";del.dataset.chatDelete=m.id;del.textContent="Delete";meta.append(label,del);box.append(meta);
+      const meta=document.createElement("div");meta.className="chatmeta";const label=document.createElement("span");label.textContent=m.role==="user"?"You":m.ai?"Ask Noor · AI":"Ask Noor · App search";const del=document.createElement("button");del.type="button";del.className="chip";del.dataset.chatDelete=m.id;del.textContent="Delete";meta.append(label,del);box.append(meta);
       const body=document.createElement("div");body.dir="auto";body.textContent=esc(m.text);box.append(body);
       (m.results||[]).forEach(r=>{const card=document.createElement("div");card.className="card2";card.dataset.query=r.query||"";const title=document.createElement("b");title.textContent=r.title;const answer=document.createElement("p");answer.textContent=r.text;card.append(title,answer);
         (r.refs||[]).forEach(ref=>{const a=document.createElement("button");a.type="button";a.className="chip";a.dataset.chatRef=ref;a.textContent="Open Quran "+ref;card.append(a)});
@@ -4868,7 +4874,17 @@ window.noorKp={stageOf,counts};
     const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
     rows.push({id:id(),role:"user",text:q,at:Date.now()});save();
     let ans;try{ans=await responseFor(q)}catch(_){ans={reply:"I couldn’t search the app content right now. Try again or open Explore.",results:[]}}
-    rows.push({id:id(),role:"assistant",text:ans.reply,results:ans.results||[],at:Date.now()});save();
+    let isAi=false;
+    if(aiConsent.checked){
+      if(aiConfigured){
+        const sourceRows=(ans.results||[]).filter(r=>r.source).map(r=>({title:r.title,text:r.text,source:r.source,refs:r.refs||[]}));
+        const selected=lang.value==="ur"?"Urdu":lang.value==="ar"?"Arabic":lang.value==="roman"?"Roman Urdu / Hinglish":lang.value==="en"?"English":/[\u0600-\u06ff]/.test(q)?"Arabic":/[ٹڈڑںھءھے]/.test(q)?"Urdu":/\b(ka|ki|ke|hai|hain|batao|bataye|kaise|kaisay|kyun|kya|mein|par|se|tareeqa|tarika)\b/i.test(q)?"Roman Urdu / Hinglish":"English";
+        const history=rows.slice(0,-1).filter(m=>m.role==="user"||m.role==="assistant").slice(-8).map(m=>({role:m.role,content:m.text}));
+        try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({message:q,language:selected,history,sources:sourceRows})});const d=await r.json();if(!r.ok)throw new Error(d.error||"AI is temporarily unavailable.");ans.reply=d.answer;isAi=true}
+        catch(error){ans.reply=(error.message||"AI is temporarily unavailable.")+" Showing the app’s matching content instead."}
+      }else ans.reply="AI is not configured on this server yet. Showing the app’s matching content instead.\n\n"+ans.reply;
+    }
+    rows.push({id:id(),role:"assistant",text:ans.reply,results:ans.results||[],ai:isAi,at:Date.now()});save();
   });
   log.addEventListener("click",e=>{
     const del=e.target.closest("[data-chat-delete]");if(del){rows=rows.filter(x=>x.id!==del.dataset.chatDelete);save();return}

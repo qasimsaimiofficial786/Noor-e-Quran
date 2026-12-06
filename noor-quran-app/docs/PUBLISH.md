@@ -1,6 +1,6 @@
 # Publishing Noor al-Quran
 
-This folder is a complete static website. There is no server code. Upload the whole folder to any static host.
+The website is static, with an optional Node endpoint for Ask Noor AI. Quran reading and local Ask Noor search work without the endpoint. To use AI, deploy to a host that runs the included Node function and set its OpenAI API key as a private environment variable.
 
 ## 0. How the site is arranged
 - `index.html` is a fast static landing page for search engines and new visitors. It has an **Open the app** button.
@@ -16,10 +16,10 @@ This folder is a complete static website. There is no server code. Upload the wh
 - [ ] **Contact.** The feedback email is set to qasimsaimiofficial@gmail.com in the app and on the pages.
 
 ## 2a. Host it on Vercel (recommended for you)
-1. Install Node.js, then open a terminal in this folder.
-2. Run `npx vercel` and sign in. Answer the questions: this is not a framework project, there is no build command, and the output folder is `./`.
+1. Import the repository into Vercel, or install Node.js and run `npx vercel` in this folder.
+2. Use the included `vercel.json` configuration. It serves the `public/` folder and deploys `api/chat.js` as the `/api/chat` Node function.
 3. Run `npx vercel --prod` to publish. Vercel gives you an https address that ends in `.vercel.app`. You can add your own domain in the Vercel dashboard.
-4. Or push this folder to a GitHub repository, import it in Vercel, choose "Other" as the framework, and leave the build command empty.
+4. In Vercel Project Settings → Environment Variables, set `OPENAI_API_KEY` and optionally `OPENAI_MODEL`, then redeploy. Never put the key in public files or source control. Without it, Ask Noor AI stays unavailable but local search still works.
 `vercel.json` already sets the security headers (including HTTPS-only for a year), stops the app and `sw.js` from being cached too long, and sets the right type for the manifest.
 
 ### The Install app option
