@@ -6,7 +6,7 @@
  "start_url": "app.html",
  "scope": "./",
  "display": "standalone",
- "orientation": "portrait",
+ "orientation": "any",
  "background_color": "#050D0B",
  "theme_color": "#050D0B",
  "lang": "en",
