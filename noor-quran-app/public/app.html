@@ -847,7 +847,7 @@ body.reading nav{display:none!important}body.reading #v-read{padding-bottom:12px
 #v-chat.chat-float-view .chatmsg{max-width:min(88%,640px);padding:14px 17px;font-size:.98rem}
 #v-chat.chat-float-view.chat-fullscreen{width:auto;height:auto;min-height:0}
 #v-chat.chat-float-view .chatform{position:relative;bottom:auto;flex:none}
-#chatFloatButton{position:fixed;z-index:64;right:20px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;background:var(--night);color:var(--goldlt);box-shadow:0 8px 24px #0005;font-size:1.45rem;touch-action:none;user-select:none}
+.chatmanage{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--edge);border-radius:12px;background:var(--card)}.chatmanage[hidden]{display:none}.chatmanage span{margin-right:auto;font-weight:700}.chat-select-open{align-self:flex-end;margin:4px 0;padding:5px 10px;font-size:.78rem}#chatClearAll{margin:4px 0;padding:5px 10px;font-size:.78rem}#v-chat.chat-float-view .chatmanage{flex:none}.chatmsg{position:relative;cursor:pointer}.chatmsg.selected{outline:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--card))}.chat-select-mark{position:absolute;top:8px;right:8px;width:22px;height:22px;accent-color:var(--gold)}#chatFloatButton{position:fixed;z-index:64;right:20px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;background:var(--night);color:var(--goldlt);box-shadow:0 8px 24px #0005;font-size:1.45rem;touch-action:none;user-select:none}
 #chatFloatButton[hidden]{display:none}#chatFloatButton .new-pill{position:absolute;top:-4px;right:-9px}
 .new-pill{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:2px 7px;background:#c62828;color:#fff;font:800 .62rem/1.4 "Nunito Sans",sans-serif;letter-spacing:.04em}
 #whatsNew{margin:0 0 14px}#whatsNew[hidden]{display:none}#whatsNew .wn-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}#whatsNew .wn-row:first-of-type{border-top:0}
@@ -1089,6 +1089,7 @@ body.reading nav{display:none!important}body.reading #v-read{padding-bottom:12px
   <button class="back" data-go="explore">← Explore</button>
   <p class="note">Search this app first. When online, Ask Noor can also find encyclopedia articles in English, Urdu or Arabic. Web results are source-linked; this is not an AI and cannot answer every question.</p>
   <div class="srow"><label for="chatLang">Reply language</label><select id="chatLang" class="mini"><option value="auto">Match my question</option><option value="en">English</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="roman">Roman Urdu / Hinglish</option></select></div>
+<div class="chatmanage" id="chatManage" hidden><span id="chatSelectedCount">0 selected</span><button type="button" class="chip" id="chatDeleteSelected" disabled>Delete selected</button><button type="button" class="chip" id="chatSelectCancel">Cancel</button></div><button type="button" class="chip chat-select-open" id="chatSelectOpen">Select messages</button><button type="button" class="chip" id="chatClearAll">Clear chat</button>
   <p class="note" id="chatWebStatus" aria-live="polite">App answers work offline. Online general searches use Wikipedia and may send your search terms to Wikipedia.</p>
   <div id="chatLog" class="chatlog" aria-live="polite"></div>
   <form id="chatForm" class="chatform"><textarea id="chatInput" rows="2" dir="auto" placeholder="Ask about Quran, hadith, dua, namaz, ghusl…" aria-label="Ask Noor"></textarea><button class="cta" type="submit">Ask</button></form>
@@ -4843,6 +4844,13 @@ window.noorKp={stageOf,counts};
   const log=document.getElementById("chatLog"),form=document.getElementById("chatForm"),input=document.getElementById("chatInput"),lang=document.getElementById("chatLang");
   if(!log||!form)return;
   let rows=store.get("noorChat",[]);if(!Array.isArray(rows))rows=[];
+  let selecting=false;const selectedMessages=new Set(),manage=document.getElementById("chatManage"),selectCount=document.getElementById("chatSelectedCount"),deleteSelected=document.getElementById("chatDeleteSelected"),selectOpen=document.getElementById("chatSelectOpen");
+  function updateSelection(){if(!manage)return;manage.hidden=!selecting;selectOpen.hidden=selecting;selectCount.textContent=`${selectedMessages.size} selected`;deleteSelected.disabled=!selectedMessages.size;log.querySelectorAll(".chatmsg").forEach(node=>{const on=selectedMessages.has(node.dataset.id);node.classList.toggle("selected",on);const box=node.querySelector(".chat-select-mark");if(box)box.checked=on})}
+  function cancelSelection(){selecting=false;selectedMessages.clear();updateSelection()}
+  document.getElementById("chatSelectOpen").addEventListener("click",()=>{selecting=true;updateSelection()});
+  document.getElementById("chatSelectCancel").addEventListener("click",cancelSelection);
+  deleteSelected.addEventListener("click",()=>{if(!selectedMessages.size)return;const count=selectedMessages.size;if(!confirm(`Delete ${count} selected message${count===1?"":"s"}?`))return;rows=rows.filter(row=>!selectedMessages.has(row.id));save();cancelSelection()});
+  document.getElementById("chatClearAll").addEventListener("click",()=>{if(!rows.length)return;if(!confirm("Clear the entire Ask Noor chat from this device? This cannot be undone."))return;rows=[];save();cancelSelection()});
   lang.value=store.get("noorChatLang","auto");lang.onchange=()=>store.set("noorChatLang",lang.value);
   const esc=t=>String(t??"");
   function render(){
@@ -4850,6 +4858,7 @@ window.noorKp={stageOf,counts};
     if(!rows.length){const p=document.createElement("p");p.className="note";p.textContent="Your chat stays on this device. Try: ghusl ka tareeqa · dua for anxiety · patience in Quran · 2:255";log.append(p)}
     for(const m of rows){
       const box=document.createElement("article");box.className="chatmsg "+m.role;box.dataset.id=m.id;
+      if(selecting){const mark=document.createElement("input");mark.type="checkbox";mark.className="chat-select-mark";mark.setAttribute("aria-label","Select message");mark.checked=selectedMessages.has(m.id);box.append(mark)}
       const meta=document.createElement("div");meta.className="chatmeta";const label=document.createElement("span");label.textContent=m.role==="user"?"You":m.web?"Ask Noor · Web results":"Ask Noor · App search";meta.append(label);box.append(meta);
       const body=document.createElement("div");body.dir="auto";body.textContent=esc(m.text);box.append(body);
       (m.results||[]).forEach(r=>{const card=document.createElement("div");card.className="card2";card.dataset.query=r.query||"";card.dataset.focus=r.focus??"";const title=document.createElement("b");title.textContent=r.title;const answer=document.createElement("p");answer.textContent=r.text;card.append(title,answer);
@@ -4859,6 +4868,7 @@ window.noorKp={stageOf,counts};
       log.append(box)
     }
     log.scrollTop=log.scrollHeight;
+    updateSelection();
   }
   const norm=s=>String(s).toLowerCase().normalize("NFKD").replace(/[\u064b-\u065f\u0670]/g,"").replace(/[’']/g,"").replace(/\b(gusal|gusl|ghusal)\b/g,"ghusl").replace(/\b(wuzu|wudhu|vuzu)\b/g,"wudu").replace(/\b(namaz|salah)\b/g,"prayer").replace(/\b(roza)\b/g,"fasting").replace(/\b(hadees|hadiths)\b/g,"hadith").replace(/\b(tareeqa|tarika|tareeka)\b/g,"method").replace(/\b(quran|qur an)\b/g,"quran").replace(/[^\p{L}\p{N}:]+/gu," ").trim();
   const stop=new Set("the a an is are was were how what where when why can could do does did i me my we you your to for of on in with tell explain about according please method find and ka ki ke hai hain batao btaye kya kaisay kaisey kab kya aur mein par se kaise hi hey hello salam assalamualaikum thanks thank shukriya jazakallah bye morning evening namaste".split(" "));
@@ -4929,6 +4939,7 @@ window.noorKp={stageOf,counts};
   function revealNamaz(title){go("namaz");requestAnimationFrame(()=>{const row=[...document.querySelectorAll("#v-namaz details.acc")].find(d=>d.querySelector("summary")?.textContent.toLowerCase().includes(String(title).toLowerCase()));if(row){row.open=true;row.scrollIntoView({behavior:"smooth",block:"center"})}})}
   function revealTopic(index){const i=Number(index);if(!Number.isInteger(i)||!TOPICS[i])return;km="all";ks="all";ksn="";kqs=TOPICS[i][1];const search=document.getElementById("kq");if(search)search.value=kqs;renderKb();go("info");requestAnimationFrame(()=>{const row=document.querySelector(`#kb [data-ti="${i}"]`);if(row){row.open=true;row.scrollIntoView({behavior:"smooth",block:"center"})}})}
   log.addEventListener("click",e=>{
+    if(selecting){const message=e.target.closest(".chatmsg");if(message){const id=message.dataset.id;if(selectedMessages.has(id))selectedMessages.delete(id);else selectedMessages.add(id);updateSelection()}e.preventDefault();e.stopPropagation();return}
     const ref=e.target.closest("[data-chat-ref]");if(ref){const[s,a]=ref.dataset.chatRef.split(":").map(Number);openSurah(s,a);return}
     const d=e.target.closest("[data-chat-dest]");if(d){const card=d.closest(".card2"),focus=card?.dataset.focus||"",dest=d.dataset.chatDest;
       if(dest==="info"&&focus!=="")revealTopic(focus);
