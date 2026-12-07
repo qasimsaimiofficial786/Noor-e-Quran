@@ -1,4 +1,4 @@
-const V="noor-v7";
+const V="noor-v8";
 const SHELL=["./","index.html","app.html","offline.html","about.html","privacy.html","terms.html","contact.html","legal.css","share.css","share.html","qr.js","share-ui.js","manifest.webmanifest","icon-192.png","icon-512.png","favicon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,follow"><link rel="stylesheet" href="share.css"><script src="qr.js" defer></script><script src="share-ui.js" defer></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Noor al-Quran</title>
 <meta name="theme-color" content="#061222">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https://cdn.islamic.network; connect-src 'self' blob: data: https://api.alquran.cloud https://cdn.jsdelivr.net https://cdn.islamic.network; worker-src 'self' blob:; manifest-src 'self' data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https://cdn.islamic.network; connect-src 'self' blob: data: https://api.alquran.cloud https://cdn.jsdelivr.net https://cdn.islamic.network https://*.wikipedia.org; worker-src 'self' blob:; manifest-src 'self' data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Noor al-Quran: read, listen to and memorize the Quran with Urdu and English translations, tafsir, the six hadith books, prayer times and Qibla. Works offline.">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
@@ -833,6 +833,21 @@ body.reading nav{display:none!important}body.reading #v-read{padding-bottom:12px
 .w.ayah-picked{color:#c62828!important;text-shadow:0 0 1px currentColor}
 #pgzoom{display:flex;align-items:center;gap:6px}#pgzoom button,.pgrotate{min-width:38px;height:36px;border:1px solid var(--line);background:var(--card);border-radius:9px;color:var(--brand);font-weight:800}
 .chatlog{display:grid;gap:10px;margin:14px 0 20px;max-height:min(65vh,680px);overflow:auto}.chatmsg{max-width:92%;padding:12px 14px;border:1px solid var(--edge);border-radius:16px;background:var(--card);white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}.chatmsg.user{justify-self:end;background:color-mix(in srgb,var(--gold) 14%,var(--card))}.chatmsg.assistant{justify-self:start}.chatmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;color:var(--muted);font-size:.72rem}.chatmsg button{margin:6px 5px 0 0}.chatform{position:sticky;bottom:8px;display:flex;gap:8px;align-items:end;padding:9px;background:var(--card);border:1px solid var(--edge);border-radius:16px;box-shadow:0 4px 18px #0002}.chatform textarea{flex:1;min-width:0;resize:vertical;max-height:150px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+#v-chat.chat-float-view{display:flex;position:fixed;z-index:65;left:auto;top:auto;width:min(410px,calc(100vw - 24px));height:min(640px,calc(100dvh - 100px));min-width:min(300px,calc(100vw - 24px));min-height:280px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 24px);margin:0;padding:12px;background:var(--bg);border:1px solid var(--gold);border-radius:18px;box-shadow:0 18px 60px #0008;overflow:hidden;flex-direction:column;resize:both}
+#v-chat.chat-float-view .chatdrag{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px;cursor:move;touch-action:none;user-select:none;color:var(--muted);font-size:.76rem;font-weight:800}
+#v-chat.chat-float-view .chatdrag button{border:0;background:transparent;color:inherit;font-size:1.25rem}
+#chatResizeGrip{position:absolute;right:2px;bottom:2px;z-index:3;width:34px;height:34px;border:0;border-radius:10px;background:color-mix(in srgb,var(--gold) 28%,var(--card));color:var(--brand);font-size:1.25rem;touch-action:none;cursor:nwse-resize}
+#v-chat.chat-float-view .vhd{margin:0 0 2px}#v-chat.chat-float-view .vhd h1{font-size:1.45rem}
+#v-chat.chat-float-view>.back{display:none}#v-chat.chat-float-view>.note{font-size:.72rem;margin:3px 0 7px}
+#v-chat.chat-float-view>.srow{flex:none;margin:0;gap:6px}#v-chat.chat-float-view>.card2{padding:10px;margin:6px 0;max-height:100px;overflow:auto}
+#v-chat.chat-float-view>.card2 .note{font-size:.66rem;margin:4px 0}
+#v-chat.chat-float-view .chatlog{flex:1;min-height:30px;max-height:none;margin:6px 0;overscroll-behavior:contain}
+#v-chat.chat-float-view .chatform{position:relative;bottom:auto;flex:none}
+#chatFloatButton{position:fixed;z-index:64;right:20px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;background:var(--night);color:var(--goldlt);box-shadow:0 8px 24px #0005;font-size:1.45rem;touch-action:none;user-select:none}
+#chatFloatButton[hidden]{display:none}#chatFloatButton .new-pill{position:absolute;top:-4px;right:-9px}
+.new-pill{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:2px 7px;background:#c62828;color:#fff;font:800 .62rem/1.4 "Nunito Sans",sans-serif;letter-spacing:.04em}
+#whatsNew{margin:0 0 14px}#whatsNew[hidden]{display:none}#whatsNew .wn-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}#whatsNew .wn-row:first-of-type{border-top:0}
+@media(max-width:520px){#v-chat.chat-float-view{width:calc(100vw - 16px);height:min(74dvh,680px);min-width:0;resize:none}#v-chat.chat-float-view .chatdrag{min-height:42px}#chatFloatButton{width:54px;height:54px}}
 #v-namaz details.acc p[lang="ur"]{white-space:pre-line}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -879,6 +894,7 @@ body.reading nav{display:none!important}body.reading #v-read{padding-bottom:12px
 </header>
 
 <main class="view on" id="v-home">
+  <section class="card2" id="whatsNew" hidden aria-live="polite"></section>
   <div class="home-grid">
    <div>
     <button class="hsearch" data-go="search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search surahs, verses and topics</button><div class="qa"><button data-act="duas"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3c0 5.5-8 10.5-8 10.5z"/></svg></i><span>Duas</span></button><button data-go="tools" data-sec="names"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></i><span>99 Names</span></button><button data-go="tasbih"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M12 4v.01M19 8v.01M19 16v.01M12 20v.01M5 16v.01M5 8v.01"/></svg></i><span>Tasbih</span></button><button data-go="reciter"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/></svg></i><span>Reciters</span></button><button data-go="saved"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></i><span>Saved</span></button><button data-go="challenges"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></i><span>Goals</span></button><button data-go="azkar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></i><span>Azkar</span></button><button data-go="tracker"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6"/></svg></i><span>Tracker</span></button></div>
@@ -1064,13 +1080,15 @@ body.reading nav{display:none!important}body.reading #v-read{padding-bottom:12px
 </main>
 
 <main class="view" id="v-chat">
+  <div class="chatdrag" id="chatFloatDrag"><span>Ask Noor · move panel</span><button type="button" id="chatFloatClose" aria-label="Close Ask Noor">×</button></div>
   <header class="vhd"><small class="ar">اسأل نور</small><h1>Ask Noor</h1></header>
   <button class="back" data-go="explore">← Explore</button>
-  <p class="note">Search the Quran, duas, hadith and guidance in this app. Turn on AI to ask follow-up questions about matching app content. Replies are a study aid; verify religious rulings with a qualified scholar.</p>
+  <p class="note">Search this app first. When online, Ask Noor can also find encyclopedia articles in English, Urdu or Arabic. Web results are source-linked; this is not an AI and cannot answer every question.</p>
   <div class="srow"><label for="chatLang">Reply language</label><select id="chatLang" class="mini"><option value="auto">Match my question</option><option value="en">English</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="roman">Roman Urdu / Hinglish</option></select><button class="chip" id="chatClear">Delete all</button></div>
-  <div class="card2"><label><input type="checkbox" id="chatAiConsent"> Use AI (OpenAI) for this chat</label><p class="note" id="chatAiStatus" aria-live="polite">Checking AI availability…</p><p class="note">When enabled, your question, recent chat and matching app passages are sent to OpenAI to generate a reply. Chat history remains on this device; switch AI off to use app search only.</p></div>
+  <p class="note" id="chatWebStatus" aria-live="polite">App answers work offline. Online general searches use Wikipedia and may send your search terms to Wikipedia.</p>
   <div id="chatLog" class="chatlog" aria-live="polite"></div>
   <form id="chatForm" class="chatform"><textarea id="chatInput" rows="2" dir="auto" placeholder="Ask about Quran, hadith, dua, namaz, ghusl…" aria-label="Ask Noor"></textarea><button class="cta" type="submit">Ask</button></form>
+  <button type="button" id="chatResizeGrip" aria-label="Resize chat window" title="Drag to resize">⤢</button>
 </main>
 
 <main class="view" id="v-search">
@@ -1190,6 +1208,7 @@ body.reading nav{display:none!important}body.reading #v-read{padding-bottom:12px
 <div class="onb" id="onb" hidden><div class="onb-card"><div class="onb-top"><svg aria-hidden="true"><use href="#i-crescent"/></svg>Noor al-Quran</div><div id="onbBody"></div><div class="dots" id="onbDots"></div><button class="cta" id="onbNext">Continue</button></div></div>
 <div id="jzdlg" class="sheet" hidden><div class="sh-in"><div class="sh-h"><b id="jzT">Read juz from</b><button id="jzX" aria-label="Close">✕</button></div><div class="jzo" id="jzO"></div><div class="sh-a"><button class="chip" id="jzGo">Read ›</button></div></div></div>
 <div id="toast" role="status"></div>
+<button id="chatFloatButton" type="button" aria-label="Open Ask Noor" title="Open Ask Noor">☾</button>
 <div id="bar" hidden>
   <div class="bi"><b id="bt"></b><select id="rec" aria-label="Reciter"></select></div>
   <div class="bc"><button id="bprev" aria-label="Previous ayah"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-skip-back"/></svg></button><button id="bplay" aria-label="Play or pause"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button><button id="bnext" aria-label="Next ayah"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-skip-fwd"/></svg></button><button id="brep">Auto</button><button id="brate">1×</button><button id="bsleep" aria-label="Sleep timer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button><button id="bx" aria-label="Close player">✕</button></div>
@@ -4689,7 +4708,7 @@ function aboutRender(){const inst=standalone()?P("The app is installed on this d
     `<div class="xrow"><button class="chip" data-abupd>Load the latest version</button></div><p class="note">If you ever see an older version of the app, this clears the app’s cached files and reloads. Your bookmarks, progress and downloaded Quran text are kept.</p>`,true)+
   sec("privacy","Privacy policy",
     P("<b>Last updated:</b> "+UPDATED+".")+
-    P("Noor al-Quran has no accounts, no advertising and no analytics. It does not send your reading, bookmarks, notes or location to any server run by the app.")+
+    P("Noor al-Quran has no accounts, advertising or analytics. Your reading, bookmarks, notes and location stay on this device. Ask Noor searches included app material locally first. If no app passage matches and you are online, it sends your search phrase directly to Wikipedia to find public encyclopedia entries; those results are not generated by AI and may not answer every question.")+
     P("<b>Stored on your device.</b>")+LI(["Preferences such as theme, text size, translations and reciter.","Bookmarks (including Quranic Gems topics), notes, memorization, revision schedule, khatmah plan, quiz scores, most-visited surahs and recitation-check results.","Prayer settings, including the location or city you choose for prayer times.","Saved hadith and the Quran text, hadith books and tafsir you downloaded for offline use."])+
     P("You can export all of this from Settings, and Reset in Settings removes your preferences and progress from this device.")+
     P("<b>Requests to other services.</b> To work, the app loads content from these providers. Like any website, they can see your IP address and which files you request:")+
@@ -4820,11 +4839,6 @@ window.noorKp={stageOf,counts};
   if(xgrid&&!document.getElementById("askNoorCard"))xgrid.insertAdjacentHTML("afterbegin",'<button class="xcard lead c2" id="askNoorCard" data-go="chat"><span class="ar">اسأل نور</span><b>Ask Noor</b><small>Find answers in this app and keep your chat</small></button>');
   const log=document.getElementById("chatLog"),form=document.getElementById("chatForm"),input=document.getElementById("chatInput"),lang=document.getElementById("chatLang");
   if(!log||!form)return;
-  const aiConsent=document.getElementById("chatAiConsent"),aiStatus=document.getElementById("chatAiStatus");
-  let aiConfigured=false;
-  aiConsent.checked=store.get("noorChatAiConsent",false)===true;
-  aiConsent.onchange=()=>{store.set("noorChatAiConsent",aiConsent.checked);if(aiStatus)aiStatus.textContent=aiConsent.checked?(aiConfigured?"AI is on. Your question and matched app content may be sent to OpenAI.":"AI is selected, but the server is not configured. App search will still work."):"AI is off. Questions are searched on this device."};
-  fetch("/api/chat",{headers:{Accept:"application/json"}}).then(r=>r.ok?r.json():null).then(d=>{aiConfigured=!!d?.configured;if(aiStatus)aiStatus.textContent=aiConfigured?(aiConsent.checked?"AI is on. Your question and matched app content may be sent to OpenAI.":"AI is ready. Enable it when you want to use OpenAI."):"AI is not configured on this server. App search remains available."}).catch(()=>{if(aiStatus)aiStatus.textContent="AI server is unavailable. App search remains available."});
   let rows=store.get("noorChat",[]);if(!Array.isArray(rows))rows=[];
   lang.value=store.get("noorChatLang","auto");lang.onchange=()=>store.set("noorChatLang",lang.value);
   const esc=t=>String(t??"");
@@ -4833,11 +4847,12 @@ window.noorKp={stageOf,counts};
     if(!rows.length){const p=document.createElement("p");p.className="note";p.textContent="Your chat stays on this device until you delete a message or clear the conversation. Try: ghusl ka tareeqa · dua for anxiety · patience in Quran · 2:255";log.append(p)}
     for(const m of rows){
       const box=document.createElement("article");box.className="chatmsg "+m.role;box.dataset.id=m.id;
-      const meta=document.createElement("div");meta.className="chatmeta";const label=document.createElement("span");label.textContent=m.role==="user"?"You":m.ai?"Ask Noor · AI":"Ask Noor · App search";const del=document.createElement("button");del.type="button";del.className="chip";del.dataset.chatDelete=m.id;del.textContent="Delete";meta.append(label,del);box.append(meta);
+      const meta=document.createElement("div");meta.className="chatmeta";const label=document.createElement("span");label.textContent=m.role==="user"?"You":m.web?"Ask Noor · Web results":"Ask Noor · App search";const del=document.createElement("button");del.type="button";del.className="chip";del.dataset.chatDelete=m.id;del.textContent="Delete";meta.append(label,del);box.append(meta);
       const body=document.createElement("div");body.dir="auto";body.textContent=esc(m.text);box.append(body);
       (m.results||[]).forEach(r=>{const card=document.createElement("div");card.className="card2";card.dataset.query=r.query||"";const title=document.createElement("b");title.textContent=r.title;const answer=document.createElement("p");answer.textContent=r.text;card.append(title,answer);
         (r.refs||[]).forEach(ref=>{const a=document.createElement("button");a.type="button";a.className="chip";a.dataset.chatRef=ref;a.textContent="Open Quran "+ref;card.append(a)});
-        if(r.dest){const a=document.createElement("button");a.type="button";a.className="chip";a.dataset.chatDest=r.dest;a.textContent=r.destLabel||"Open in app";card.append(a)}box.append(card)});
+        if(r.dest){const a=document.createElement("button");a.type="button";a.className="chip";a.dataset.chatDest=r.dest;a.textContent=r.destLabel||"Open in app";card.append(a)}
+        if(r.url&&/^https:\/\/(?:[a-z-]+\.)?wikipedia\.org\//.test(r.url)){const a=document.createElement("a");a.className="chip";a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Source: Wikipedia";card.append(a)}box.append(card)});
       log.append(box)
     }
     log.scrollTop=log.scrollHeight;
@@ -4868,23 +4883,33 @@ window.noorKp={stageOf,counts};
       dest=/(hadith|hadees)/i.test(q)?"hadith":/(dua|duas|azkar|zikr)/i.test(q)?"dua":/(ghusl|gusal|wudu|wuzu|namaz|salah)/i.test(q)?"namaz":"";
     return{reply:lead,results,suggest:dest?[dest]:[]}
   }
+  async function webLookup(q){
+    if(!navigator.onLine)return null;
+    let wikiLang=lang.value==="ur"||lang.value==="roman"?"ur":lang.value==="ar"?"ar":"en";
+    const romanAsked=lang.value==="roman"||(lang.value==="auto"&&/\b(ka|ki|ke|hai|hain|batao|bataye|kaise|kaisay|kyun|kya|mein|par|se|tareeqa|tarika)\b/i.test(q));
+    if(lang.value==="auto"){if(/[\u0679\u0688\u0691\u06ba\u06be\u06c1\u06d2]/.test(q))wikiLang="ur";else if(/[\u0600-\u06ff]/.test(q))wikiLang="ar";else if(romanAsked)wikiLang="ur"}
+    const params=new URLSearchParams({action:"query",list:"search",srsearch:q.slice(0,300),srlimit:"3",format:"json",origin:"*"});
+    try{
+      const response=await fetch(`https://${wikiLang}.wikipedia.org/w/api.php?${params}`,{headers:{Accept:"application/json"},signal:AbortSignal.timeout(9000)});if(!response.ok)return null;
+      const data=await response.json(),hits=data?.query?.search||[];if(!hits.length)return null;
+      const strip=s=>{const d=new DOMParser().parseFromString(s||"","text/html");return(d.body.textContent||"").trim()};
+      const results=hits.slice(0,3).map(x=>({title:strip(x.title),text:strip(x.snippet).replace(/\s+/g," "),url:`https://${wikiLang}.wikipedia.org/wiki/${encodeURIComponent(x.title.replace(/ /g,"_"))}`})).filter(x=>x.title&&x.text);
+      if(!results.length)return null;
+      try{const first=hits[0],summary=await fetch(`https://${wikiLang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(first.title.replace(/ /g,"_"))}`,{headers:{Accept:"application/json"},signal:AbortSignal.timeout(7000)});if(summary.ok){const page=await summary.json();if(page.extract)results[0].text=page.extract.slice(0,1200);if(page.content_urls?.desktop?.page)results[0].url=page.content_urls.desktop.page}}catch(_){}
+      if(romanAsked)results.forEach(x=>{x.title=roman(x.title);x.text=roman(x.text)});
+      const urLabel=String.fromCodePoint(0x0648,0x06cc,0x06a9,0x06cc,0x067e,0x06cc,0x0688,0x06cc,0x0627,0x0020,0x06a9,0x06d2,0x0020,0x0646,0x062a,0x0627,0x0626,0x062c),arLabel=String.fromCodePoint(0x0646,0x062a,0x0627,0x0626,0x062c,0x0020,0x0648,0x064a,0x0643,0x064a,0x0628,0x064a,0x062f,0x064a,0x0627);
+      const reply=romanAsked?"App mein seedha jawab nahi mila. Ye Wikipedia ke natayij hain; source khol kar tasdeeq karein.":wikiLang==="ur"?urLabel:wikiLang==="ar"?arLabel:"I couldn?t find a direct answer in the app. Here are related Wikipedia results; open a source to verify the details.";
+      return{reply,results,web:true};
+    }catch(_){return null}
+  }
   function save(){store.set("noorChat",rows);render()}
   form.addEventListener("submit",async e=>{
     e.preventDefault();const q=input.value.trim();if(!q)return;input.value="";
     const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
     rows.push({id:id(),role:"user",text:q,at:Date.now()});save();
     let ans;try{ans=await responseFor(q)}catch(_){ans={reply:"I couldn’t search the app content right now. Try again or open Explore.",results:[]}}
-    let isAi=false;
-    if(aiConsent.checked){
-      if(aiConfigured){
-        const sourceRows=(ans.results||[]).filter(r=>r.source).map(r=>({title:r.title,text:r.text,source:r.source,refs:r.refs||[]}));
-        const selected=lang.value==="ur"?"Urdu":lang.value==="ar"?"Arabic":lang.value==="roman"?"Roman Urdu / Hinglish":lang.value==="en"?"English":/[\u0600-\u06ff]/.test(q)?"Arabic":/[ٹڈڑںھءھے]/.test(q)?"Urdu":/\b(ka|ki|ke|hai|hain|batao|bataye|kaise|kaisay|kyun|kya|mein|par|se|tareeqa|tarika)\b/i.test(q)?"Roman Urdu / Hinglish":"English";
-        const history=rows.slice(0,-1).filter(m=>m.role==="user"||m.role==="assistant").slice(-8).map(m=>({role:m.role,content:m.text}));
-        try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({message:q,language:selected,history,sources:sourceRows})});const d=await r.json();if(!r.ok)throw new Error(d.error||"AI is temporarily unavailable.");ans.reply=d.answer;isAi=true}
-        catch(error){ans.reply=(error.message||"AI is temporarily unavailable.")+" Showing the app’s matching content instead."}
-      }else ans.reply="AI is not configured on this server yet. Showing the app’s matching content instead.\n\n"+ans.reply;
-    }
-    rows.push({id:id(),role:"assistant",text:ans.reply,results:ans.results||[],ai:isAi,at:Date.now()});save();
+    if(!(ans.results||[]).some(r=>r.source)){const web=await webLookup(q);if(web)ans=web;else if(!navigator.onLine)ans.reply+="\n\nYou are offline, so only on-device app content is available."}
+    rows.push({id:id(),role:"assistant",text:ans.reply,results:ans.results||[],web:!!ans.web,at:Date.now()});save();
   });
   log.addEventListener("click",e=>{
     const del=e.target.closest("[data-chat-delete]");if(del){rows=rows.filter(x=>x.id!==del.dataset.chatDelete);save();return}
@@ -4901,6 +4926,52 @@ window.noorKp={stageOf,counts};
   if(typeof renderRoptsChips==="function"){const oldOpts=renderRoptsChips;renderRoptsChips=function(){oldOpts();const b=document.getElementById("pgRotate");if(b)b.textContent=cfg.orient==="auto"?"Auto rotate":"Rotate page"}}
   if(cfg.mode==="pages"&&cfg.orient==="auto")document.body.classList.add("reading");
   const oldRender=renderSettings;renderSettings=function(){oldRender();const b=document.getElementById("sRotLock");if(b){b.textContent=cfg.rotationLocked?"On":"Off";b.setAttribute("aria-pressed",String(!!cfg.rotationLocked))}};
+})();
+</script>
+<script>
+/* Release notes: add each user-visible feature here with a fresh id; it disappears on that device once opened. */
+(()=>{
+  const features=[
+    {id:"floating-chat-20261207",title:"Ask Noor now floats above the app",detail:"Move the chat button and resize its chat window.",target:"chat"},
+    {id:"web-lookup-20261207",title:"Online answers with source links",detail:"When no app passage matches, Ask Noor can search Wikipedia in English, Urdu or Arabic.",target:"chat"}
+  ];
+  const seenKey="noorFeatureVisits",chat=document.getElementById("v-chat"),launcher=document.getElementById("chatFloatButton"),home=document.getElementById("whatsNew"),reader=document.getElementById("v-read");
+  if(!chat||!launcher)return;
+  const visits=()=>store.get(seenKey,{}),unseen=()=>features.filter(f=>!visits()[f.id]);
+  function updateWhatsNew(){
+    if(!home)return;const items=unseen();home.hidden=!items.length;
+    if(items.length)home.innerHTML='<h3>What’s new</h3>'+items.map(f=>`<div class="wn-row"><span><span class="new-pill">NEW</span> <b>${f.title}</b><br><small class="note">${f.detail}</small></span><button class="chip" type="button" data-new-open="${f.id}">Try it</button></div>`).join("");
+    launcher.innerHTML='☾'+(items.length?'<span class="new-pill">NEW</span>':'');
+  }
+  function markChatVisited(){const v=visits();features.forEach(f=>{if(f.target==="chat")v[f.id]=Date.now()});store.set(seenKey,v);updateWhatsNew()}
+  function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+  function place(el,key,initial){const p=store.get(key,null),r=el.getBoundingClientRect(),left=typeof p?.x==="number"?p.x:initial.x,top=typeof p?.y==="number"?p.y:initial.y;el.style.left=clamp(left,4,innerWidth-r.width-4)+"px";el.style.top=clamp(top,4,innerHeight-r.height-4)+"px";el.style.right="auto";el.style.bottom="auto"}
+  function openChat(){if(document.body.classList.contains("reading")||reader?.classList.contains("on"))return;chat.classList.add("on","chat-float-view");requestAnimationFrame(()=>{const r=chat.getBoundingClientRect();place(chat,"noorChatPanelPosition",{x:innerWidth-r.width-16,y:innerHeight-r.height-88});chat.querySelector("#chatInput")?.focus({preventScroll:true})});markChatVisited()}
+  function closeChat(){chat.classList.remove("on","chat-float-view")}
+  function updateLauncher(){const reading=document.body.classList.contains("reading")||reader?.classList.contains("on");if(reading){closeChat();launcher.hidden=true;return}launcher.hidden=false;if(!launcher.dataset.placed)requestAnimationFrame(()=>{place(launcher,"noorChatButtonPosition",{x:innerWidth-76,y:innerHeight-90});launcher.dataset.placed="1"})}
+  function remember(el,key){const r=el.getBoundingClientRect();store.set(key,{x:r.left,y:r.top})}
+  const drag=chat.querySelector("#chatFloatDrag");let move=null;
+  drag.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;const r=chat.getBoundingClientRect();move={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top};drag.setPointerCapture(e.pointerId)});
+  drag.addEventListener("pointermove",e=>{if(!move||e.pointerId!==move.id)return;const r=chat.getBoundingClientRect();chat.style.left=clamp(move.left+e.clientX-move.x,4,innerWidth-r.width-4)+"px";chat.style.top=clamp(move.top+e.clientY-move.y,4,innerHeight-r.height-4)+"px";chat.style.right="auto";chat.style.bottom="auto"});
+  drag.addEventListener("pointerup",e=>{if(move&&e.pointerId===move.id){remember(chat,"noorChatPanelPosition");move=null}});
+  const resize=chat.querySelector("#chatResizeGrip");let sizing=null;
+  resize.addEventListener("pointerdown",e=>{const r=chat.getBoundingClientRect();sizing={id:e.pointerId,x:e.clientX,y:e.clientY,w:r.width,h:r.height};resize.setPointerCapture(e.pointerId);e.preventDefault()});
+  resize.addEventListener("pointermove",e=>{if(!sizing||e.pointerId!==sizing.id)return;const maxW=Math.min(innerWidth-8,720),maxH=Math.min(innerHeight-8,900);chat.style.width=clamp(sizing.w+e.clientX-sizing.x,300,maxW)+"px";chat.style.height=clamp(sizing.h+e.clientY-sizing.y,280,maxH)+"px"});
+  resize.addEventListener("pointerup",e=>{if(sizing&&e.pointerId===sizing.id){store.set("noorChatPanelSize",{w:chat.offsetWidth,h:chat.offsetHeight});remember(chat,"noorChatPanelPosition");sizing=null}});
+  const savedSize=store.get("noorChatPanelSize",null);if(savedSize&&innerWidth>520){chat.style.width=clamp(savedSize.w,300,Math.min(innerWidth-8,720))+"px";chat.style.height=clamp(savedSize.h,280,Math.min(innerHeight-8,900))+"px"}
+  let buttonDrag=null,movedButton=false;
+  launcher.addEventListener("pointerdown",e=>{const r=launcher.getBoundingClientRect();buttonDrag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top};movedButton=false;launcher.setPointerCapture(e.pointerId)});
+  launcher.addEventListener("pointermove",e=>{if(!buttonDrag||e.pointerId!==buttonDrag.id)return;const dx=e.clientX-buttonDrag.x,dy=e.clientY-buttonDrag.y;if(Math.abs(dx)+Math.abs(dy)>8)movedButton=true;const r=launcher.getBoundingClientRect();launcher.style.left=clamp(buttonDrag.left+dx,4,innerWidth-r.width-4)+"px";launcher.style.top=clamp(buttonDrag.top+dy,4,innerHeight-r.height-4)+"px";launcher.style.right="auto";launcher.style.bottom="auto"});
+  launcher.addEventListener("pointerup",e=>{if(buttonDrag&&e.pointerId===buttonDrag.id){if(movedButton)remember(launcher,"noorChatButtonPosition");buttonDrag=null}});
+  launcher.addEventListener("click",e=>{if(movedButton){e.preventDefault();e.stopPropagation();movedButton=false;return}if(chat.classList.contains("chat-float-view"))closeChat();else openChat()});
+  document.getElementById("chatFloatClose").addEventListener("click",closeChat);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&chat.classList.contains("chat-float-view"))closeChat()});
+  document.addEventListener("click",e=>{const n=e.target.closest("[data-new-open]");if(n){openChat();return}const g=e.target.closest("[data-go='chat']");if(g){e.preventDefault();e.stopImmediatePropagation();openChat()}} ,true);
+  const baseGo=go;go=function(v,from){if(v!=="chat")closeChat();return baseGo(v,from)};
+  new MutationObserver(updateLauncher).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  new MutationObserver(updateLauncher).observe(reader,{attributes:true,attributeFilter:["class"]});
+  addEventListener("resize",()=>{launcher.dataset.placed="";updateLauncher();if(chat.classList.contains("chat-float-view")){const r=chat.getBoundingClientRect();chat.style.left=clamp(r.left,4,innerWidth-r.width-4)+"px";chat.style.top=clamp(r.top,4,innerHeight-r.height-4)+"px"}});
+  updateWhatsNew();updateLauncher();
 })();
 </script>
 </body>

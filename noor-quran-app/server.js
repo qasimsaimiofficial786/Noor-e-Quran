@@ -3,7 +3,6 @@
    Start:  npm start     (then open http://localhost:3013)
    Options (environment variables): PORT (default 3013), HOST (default 127.0.0.1; use 0.0.0.0 to share on your network) */
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
-const chatHandler = require('./api/chat');
 const PORT = Number(process.env.PORT) || 3013;
 const HOST = process.env.HOST || '127.0.0.1';
 const ROOT = path.join(__dirname, 'public');
@@ -15,7 +14,7 @@ const TYPES = {
 };
 const COMPRESS = new Set(['.html', '.css', '.js', '.json', '.webmanifest', '.txt', '.xml', '.svg', '.md']);
 const NO_CACHE = new Set(['/index.html', '/app.html', '/sw.js', '/manifest.webmanifest', '/offline.html', '/404.html', '/sitemap.xml', '/robots.txt']);
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' https://cdn.islamic.network blob:; connect-src 'self' https://api.alquran.cloud https://cdn.jsdelivr.net https://cdn.islamic.network; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' https://cdn.islamic.network blob:; connect-src 'self' https://api.alquran.cloud https://cdn.jsdelivr.net https://cdn.islamic.network https://*.wikipedia.org; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
 const SECURITY = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -63,7 +62,6 @@ const server = http.createServer((req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch (e) { res.writeHead(400); return res.end('Bad request'); }
-  if (pathname === '/api/chat') return chatHandler(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
   if (pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end('{"status":"ok"}'); }
   if (pathname.endsWith('/')) pathname += 'index.html';

@@ -22,7 +22,6 @@ For phones, put the site online on an https address (see `docs/PUBLISH.md`). Pla
   - `manifest.webmanifest`, `sw.js`, icons: install and offline support.
   - `qr.js`, `share-ui.js`, `share.css`: the share page code (the QR code is made on the device, nothing is sent anywhere).
 - `server.js`: the Node server (compression, caching, security headers, a custom 404 page, `/healthz`).
-- `api/chat.js`: the Ask Noor server endpoint. It keeps the OpenAI key on the server and grounds responses in passages matched from the app.
 - `scripts/`: `npm test` checks the site, `npm run seo -- https://your-domain.com` adds canonical, social and structured data tags and creates the sitemap, `npm run indexnow` notifies search engines.
 - `docs/PUBLISH.md`: how to publish (Vercel and others). `docs/SEO-KIT.md`: the search and AI-visibility plan.
 - `vercel.json`: settings for Vercel.
@@ -36,7 +35,6 @@ For phones, put the site online on an https address (see `docs/PUBLISH.md`). Pla
 
 ## Notes
 - Optional offline data: the app can load Quran data from a `public/data/` folder if you add one. Without it, the app downloads the Quran from the Al Quran Cloud service when you first read, and keeps it for offline use.
-- Bookmarks, notes and chat history stay in the browser on the user's device. Ask Noor works as local app search by default. If a user explicitly enables AI, the question, recent chat turns and matching app passages are sent to OpenAI to generate the answer. Do not put an API key in browser code or commit it.
-- To enable AI locally, set `OPENAI_API_KEY` in the server environment, then run `npm start`. For PowerShell: `$env:OPENAI_API_KEY='your-key'; npm start`. Optional: set `OPENAI_MODEL` to a model enabled for your OpenAI account (default: `gpt-6.2-sol`). The browser talks only to `/api/chat`; the server calls OpenAI.
-- To enable AI on Vercel, add `OPENAI_API_KEY` (and optionally `OPENAI_MODEL`) under the project's Environment Variables, then redeploy. Keep the key private. API usage may be billed by OpenAI. Without the key, local Ask Noor search continues to work.
+- Bookmarks, notes and chat history stay in the browser on the user's device. Ask Noor searches app material locally, then can search Wikipedia when online. No OpenAI key or AI backend is used. Online search phrases go directly from the browser to Wikipedia.
+- Ask Noor returns source-linked encyclopedia results when local app content has no match. It is not a general AI and cannot guarantee an answer to every question. Confirm religious rulings with a qualified scholar.
 - Before a public launch, read the checklist at the top of `docs/PUBLISH.md` (scholar review, legal review, third-party terms).

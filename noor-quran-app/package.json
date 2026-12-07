@@ -11,7 +11,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "test": "node scripts/check.js && node scripts/test-chat.js",
+    "test": "node scripts/check.js && node scripts/test-wiki.js",
     "seo": "node scripts/set-domain.js",
     "indexnow": "node scripts/indexnow.js"
   },

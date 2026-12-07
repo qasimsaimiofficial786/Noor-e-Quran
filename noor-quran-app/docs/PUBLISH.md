@@ -1,6 +1,6 @@
 # Publishing Noor al-Quran
 
-The website is static, with an optional Node endpoint for Ask Noor AI. Quran reading and local Ask Noor search work without the endpoint. To use AI, deploy to a host that runs the included Node function and set its OpenAI API key as a private environment variable.
+The website is static. Quran reading and Ask Noor's local search work without a backend. Online Ask Noor lookup queries Wikipedia directly from the user's browser; no OpenAI key or server function is required.
 
 ## 0. How the site is arranged
 - `index.html` is a fast static landing page for search engines and new visitors. It has an **Open the app** button.
@@ -17,9 +17,9 @@ The website is static, with an optional Node endpoint for Ask Noor AI. Quran rea
 
 ## 2a. Host it on Vercel (recommended for you)
 1. Import the repository into Vercel, or install Node.js and run `npx vercel` in this folder.
-2. Use the included `vercel.json` configuration. It serves the `public/` folder and deploys `api/chat.js` as the `/api/chat` Node function.
+2. Use the included `vercel.json` configuration to serve the `public/` folder.
 3. Run `npx vercel --prod` to publish. Vercel gives you an https address that ends in `.vercel.app`. You can add your own domain in the Vercel dashboard.
-4. In Vercel Project Settings → Environment Variables, set `OPENAI_API_KEY` and optionally `OPENAI_MODEL`, then redeploy. Never put the key in public files or source control. Without it, Ask Noor AI stays unavailable but local search still works.
+4. No API key or environment variable is needed for the app's search features.
 `vercel.json` already sets the security headers (including HTTPS-only for a year), stops the app and `sw.js` from being cached too long, and sets the right type for the manifest.
 
 ### The Install app option
